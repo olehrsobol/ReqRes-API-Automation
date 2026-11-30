@@ -1,6 +1,6 @@
 # ReqRes-API-Automation
 
-API automation project for the ReqRes public REST API built with Python, Pytest, Requests, and JSON Schema.
+API automation project for the <a href="https://reqres.in/">ReqRes</a> public REST API built with Python, Pytest, Requests, and JSON Schema.
 
 The project demonstrates a maintainable QA automation framework with a reusable API client, data-driven tests, contract testing, and Allure reporting.
 
