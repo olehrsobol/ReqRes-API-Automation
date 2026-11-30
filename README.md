@@ -4,14 +4,14 @@ API automation project for the ReqRes public REST API built with Python, Pytest,
 
 The project demonstrates a maintainable QA automation framework with a reusable API client, data-driven tests, contract testing, and Allure reporting.
 
-## Tech Stack
+> <strong>Tech Stack</strong>
 
 - Python 3.12
 - Pytest
-- Allure
 - Requests
 - JSON Schema (jsonschema + referencing)
 - python-dotenv
+- Allure
 - GitHub Actions
 
 ## Test Coverage
@@ -126,6 +126,6 @@ Available markers: `smoke`, `regression`, `users`, `resources`, `auth`, `contrac
 
 ReqRes is a mock API: POST, PUT, PATCH, and DELETE do not persist data, so write tests validate only the response and do not read the change back. For CI, add the repository secret `REQRES_API_KEY` (Settings → Secrets and variables → Actions); secrets are not available to pull requests from forks.
 
-## Purpose
+> <strong>Purpose</strong>
 
 This project is a QA automation portfolio piece. It shows how to structure an API test framework that is readable, maintainable, and easy to extend, and how to make test results transparent with Allure reports and contract tests. ReqRes is a public service for testing and prototyping; this project is not affiliated with it.
