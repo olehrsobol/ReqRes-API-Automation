@@ -1,0 +1,1 @@
+INFO     endpoints.reqres_client:reqres_client.py:80 PUT https://reqres.in/api/users/2 -> 429 (0.141s)

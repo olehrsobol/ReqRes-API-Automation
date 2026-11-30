@@ -1,0 +1,1 @@
+INFO     endpoints.reqres_client:reqres_client.py:80 GET https://reqres.in/api/unknown/6 -> 429 (3.714s)
