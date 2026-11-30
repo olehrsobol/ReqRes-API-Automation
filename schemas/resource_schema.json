@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reqres.local/schemas/resource_schema.json",
+  "type": "object",
+  "required": ["id", "name", "year", "color", "pantone_value"],
+  "properties": {
+    "id": { "type": "integer" },
+    "name": { "type": "string", "minLength": 1 },
+    "year": { "type": "integer" },
+    "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "pantone_value": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Local / GitHub Actions",
+  "type": "github",
+  "buildName": "ReqRes API Automation",
+  "buildUrl": "https://github.com/",
+  "reportUrl": "https://github.com/"
+}

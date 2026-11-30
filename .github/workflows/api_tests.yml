@@ -1,0 +1,97 @@
+name: Run API Tests
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+
+  workflow_dispatch:
+    inputs:
+      marker:
+        description: "Выражение для pytest -m (например: smoke, contract or auth). Пусто = все тесты"
+        required: false
+        default: ""
+
+concurrency:
+  group: reqres-api-automation-tests
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  unit:
+    name: Unit tests (offline)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: pytest -m unit --alluredir=allure-results-unit
+
+  api:
+    name: API tests
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      REQRES_BASE_URL: ${{ vars.REQRES_BASE_URL || 'https://reqres.in' }}
+      REQRES_API_KEY: ${{ secrets.REQRES_API_KEY }}
+      MARKER: ${{ inputs.marker }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check API key
+        run: |
+          if [ -z "$REQRES_API_KEY" ]; then
+            echo "::warning::REQRES_API_KEY не задан (для PR из форков секреты недоступны). ReqRes может отклонять запросы."
+          fi
+
+      - name: Run API tests
+        run: |
+          # Не unit: они уже прошли в предыдущем job
+          if [ -n "$MARKER" ]; then
+            EXPR="($MARKER) and not unit"
+          else
+            EXPR="not unit"
+          fi
+          pytest -m "$EXPR" --junitxml=junit.xml
+
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: allure-results
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Upload JUnit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-report
+          path: junit.xml
+          if-no-files-found: ignore
+          retention-days: 14
